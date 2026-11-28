@@ -1,3 +1,4 @@
+from skyfield.api import EarthSatellite, load, wgs84
 import requests
 URL = "https://celestrak.org/NORAD/elements/gp.php"
 
@@ -22,10 +23,23 @@ def parse_tle(text):
         name, line1, line2 = lines
         return name.strip(),line1,line2
 
-    
-if __name__ == "__main__":
-    text = fetch_tle(25544)
-    if text is None:
-        print("No orbit data")
+
+def satellite_position(name,line1,line2):
+    ts = load.timescale()
+    my_sat = EarthSatellite(line1,line2,name,ts)
+    t = ts.now()
+    geocentric = my_sat.at(t)
+    lat, lon = wgs84.latlon_of(geocentric)
+    return float(lat.degrees), float(lon.degrees)
+
+
+def get_orbit(catnr):
+    res = fetch_tle(catnr)
+    if res is None:
+        return None
     else:
-        print(parse_tle(text))
+        return parse_tle(res)
+
+
+if __name__ == "__main__":
+    print(get_orbit(25544))
