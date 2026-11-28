@@ -14,5 +14,18 @@ def fetch_tle(catnr):
         return None
 
 
+def parse_tle(text):
+    lines = text.splitlines()
+    if len(lines) != 3:
+        return None
+    else:
+        name, line1, line2 = lines
+        return name.strip(),line1,line2
+
+    
 if __name__ == "__main__":
-    print(fetch_tle(25544))
+    text = fetch_tle(25544)
+    if text is None:
+        print("No orbit data")
+    else:
+        print(parse_tle(text))
