@@ -65,7 +65,17 @@ def get_all_orbits():
             orbits[label] = data
     return orbits
 
+def current_positions(orbits):
+    positions = {}
+    for label,orbit in orbits.items():
+        name,line1,line2 = orbit
+        positions[label] = satellite_position(name,line1,line2)
+
+    return positions
+
 
 if __name__ == "__main__":
-    for label, orbit in get_all_orbits().items():
-        print(label, orbit[0])
+    orbits = get_all_orbits()
+    positions = current_positions(orbits)
+    for label, position in positions.items():
+        print(label, position)
