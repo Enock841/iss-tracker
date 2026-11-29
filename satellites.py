@@ -2,6 +2,7 @@ from skyfield.api import EarthSatellite, load, wgs84
 from datetime import datetime, timezone, timedelta
 import requests
 URL = "https://celestrak.org/NORAD/elements/gp.php"
+SATELLITES = {"ISS":25544,"Hubble":20580}
 
 
 def fetch_tle(catnr):
@@ -56,11 +57,15 @@ def orbit_path(name,line1, line2,minutes):
         path.append(data)
     return path
 
+def get_all_orbits():
+    orbits = {}
+    for label,catnr in SATELLITES.items():
+        data = get_orbit(catnr)
+        if data is not None:
+            orbits[label] = data
+    return orbits
+
 
 if __name__ == "__main__":
-    name, line1, line2 = get_orbit(25544)
-    path = orbit_path(name, line1, line2, 90)
-    print(len(path))
-    print(path[0])
-    print(path[45])
-    print(path[-1])
+    for label, orbit in get_all_orbits().items():
+        print(label, orbit[0])
