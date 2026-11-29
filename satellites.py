@@ -49,8 +49,18 @@ def position_in(name,line1,line2,minutes):
     lat, lon = wgs84.latlon_of(geocentric)
     return float(lat.degrees), float(lon.degrees)
 
+def orbit_path(name,line1, line2,minutes):
+    path = []
+    for i in range(minutes + 1):
+        data = position_in(name,line1,line2,i)
+        path.append(data)
+    return path
+
 
 if __name__ == "__main__":
     name, line1, line2 = get_orbit(25544)
-    print(position_in(name, line1, line2, 0))
-    print(position_in(name, line1, line2, 45))
+    path = orbit_path(name, line1, line2, 90)
+    print(len(path))
+    print(path[0])
+    print(path[45])
+    print(path[-1])
