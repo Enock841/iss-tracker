@@ -1,4 +1,5 @@
 from skyfield.api import EarthSatellite, load, wgs84
+from datetime import datetime, timezone, timedelta
 import requests
 URL = "https://celestrak.org/NORAD/elements/gp.php"
 
@@ -39,7 +40,17 @@ def get_orbit(catnr):
         return None
     else:
         return parse_tle(res)
+    
+def position_in(name,line1,line2,minutes):
+    ts = load.timescale()
+    my_sat = EarthSatellite(line1,line2,name,ts)
+    t = ts.now() + timedelta(minutes = minutes)
+    geocentric = my_sat.at(t)
+    lat, lon = wgs84.latlon_of(geocentric)
+    return float(lat.degrees), float(lon.degrees)
 
 
 if __name__ == "__main__":
-    print(get_orbit(25544))
+    name, line1, line2 = get_orbit(25544)
+    print(position_in(name, line1, line2, 0))
+    print(position_in(name, line1, line2, 45))
