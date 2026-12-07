@@ -20,6 +20,7 @@ def fetch_tle(catnr):
 def parse_tle(text):
     lines = text.splitlines()
     if len(lines) != 3:
+        print(f"Unexpected orbit reply: {text[:200]}")
         return None
     else:
         name, line1, line2 = lines
