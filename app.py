@@ -11,6 +11,20 @@ import pandas as pd
 
 st.title("ISS Tracker")
 
+import requests
+
+if st.button("Diagnose CelesTrak"):
+    try:
+        r = requests.get(
+            "https://celestrak.org/NORAD/elements/gp.php",
+            params={"CATNR": 25544, "FORMAT": "TLE"},
+            timeout=15,
+        )
+        st.write(f"Status code: {r.status_code}")
+        st.code(r.text[:300])
+    except requests.RequestException as e:
+        st.write(f"Request failed: {e}")
+
 if "history" not in st.session_state:
     st.session_state.history = []    
 
