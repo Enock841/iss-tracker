@@ -4,7 +4,7 @@ URL = "https://nominatim.openstreetmap.org/reverse"
 
 def fetch_location(lat,lon):
     try:
-        response = requests.get(URL, params= {"lat": lat, "lon": lon, "format":"jsonv2","zoom": 5}, headers = {"User-Agent": "iss-tracker-learning-project"}, timeout= 5)
+        response = requests.get(URL, params= {"lat": lat, "lon": lon, "format":"jsonv2","zoom": 5}, headers = {"User-Agent": "iss-tracker-learning-project"}, timeout= 10)
         response.raise_for_status()
         return response.json()
     
