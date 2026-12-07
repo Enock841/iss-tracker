@@ -3,7 +3,7 @@ from get_position import history_to_dataframe
 from weather import get_weather, format_weather
 from location import get_location
 from ocean import ocean_name
-from satellites import get_orbit, satellite_position, orbit_path
+from satellites import get_orbit, satellite_position, get_all_orbits,current_positions
 from datetime import datetime, timezone
 import pandas as pd
 
@@ -53,9 +53,5 @@ def show_tracker():
         
     st.map(df, zoom= 6)
 
-    st.write("Next 90 minutes of orbit")
-    path = orbit_path(name,line1,line2,90)
-    path_df = pd.DataFrame(path, columns=["lat","lon"])
-    st.map(path_df,zoom=1)
 
 show_tracker()

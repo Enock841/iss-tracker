@@ -7,7 +7,7 @@ SATELLITES = {"ISS":25544,"Hubble":20580}
 
 def fetch_tle(catnr):
     try:
-        response = requests.get(URL,params={"CATNR":catnr,"FORMAT":"TLE"}, timeout=5)
+        response = requests.get(URL,params={"CATNR":catnr,"FORMAT":"TLE"}, timeout=10)
         response.raise_for_status()
         data = response.text
         return data
